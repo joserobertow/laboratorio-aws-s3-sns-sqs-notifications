@@ -263,3 +263,7 @@ Os prints abaixo registram a avaliação do laboratório. E-mail, ID de conta, e
 Atividade prática de treinamento em AWS realizada como parte do meu aprendizado. Este repositório é um registro pessoal de estudo, escrito com minhas próprias palavras, sem reproduzir conteúdo protegido do material original.
 
 Referência conceitual consultada: documentação oficial do Amazon S3, Amazon SNS e Amazon SQS (AWS), disponível em https://docs.aws.amazon.com/.
+
+---
+
+**Data da atividade:** 15 de outubro de 2026.
