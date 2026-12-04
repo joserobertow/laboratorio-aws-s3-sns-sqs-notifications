@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#111827">Arquitetura — Notificações do S3 com SNS e SQS</text>
+  <text x="600" y="70" text-anchor="middle" font-size="15" fill="#4b5563">Eventos de upload e exclusão distribuídos para e-mail e fila (fan-out)</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- S3 -->
+  <rect x="40" y="150" width="250" height="240" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="165" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">Amazon S3</text>
+  <text x="165" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Bucket de mídia</text>
+  <text x="165" y="236" text-anchor="middle" font-size="12" fill="#4b5563">imagens e vídeos</text>
+  <text x="165" y="258" text-anchor="middle" font-size="12" fill="#4b5563">origem dos eventos</text>
+  <line x1="70" y1="278" x2="260" y2="278" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="165" y="302" text-anchor="middle" font-size="12" fill="#065f46">ObjectCreated:*</text>
+  <text x="165" y="324" text-anchor="middle" font-size="12" fill="#065f46">ObjectRemoved:*</text>
+  <text x="165" y="352" text-anchor="middle" font-size="11" fill="#6b7280">upload / exclusão de objetos</text>
+
+  <!-- SNS -->
+  <rect x="390" y="150" width="330" height="240" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="555" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#6d28d9">Amazon SNS</text>
+  <text x="555" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Tópico padrão</text>
+  <text x="555" y="236" text-anchor="middle" font-size="12" fill="#4b5563">recebe o evento do S3</text>
+  <text x="555" y="258" text-anchor="middle" font-size="12" fill="#4b5563">e distribui para os assinantes</text>
+  <text x="555" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">fan-out</text>
+  <text x="555" y="312" text-anchor="middle" font-size="11" fill="#6b7280">um evento, vários destinos</text>
+  <text x="555" y="344" text-anchor="middle" font-size="11" fill="#6b7280">e-mail + fila SQS</text>
+
+  <!-- Email -->
+  <rect x="850" y="120" width="310" height="150" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="1005" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c">Assinatura de e-mail</text>
+  <text x="1005" y="177" text-anchor="middle" font-size="12" fill="#374151">alerta imediato para a equipe</text>
+  <text x="1005" y="199" text-anchor="middle" font-size="12" fill="#4b5563">confirmação obrigatória</text>
+  <text x="1005" y="221" text-anchor="middle" font-size="12" fill="#4b5563">status: confirmado</text>
+  <text x="1005" y="243" text-anchor="middle" font-size="11" fill="#6b7280">recebe ObjectCreated e ObjectRemoved</text>
+
+  <!-- SQS -->
+  <rect x="850" y="320" width="310" height="180" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1005" y="352" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Amazon SQS</text>
+  <text x="1005" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="#374151">Fila padrão</text>
+  <text x="1005" y="399" text-anchor="middle" font-size="12" fill="#4b5563">registro dos eventos</text>
+  <text x="1005" y="421" text-anchor="middle" font-size="12" fill="#4b5563">consulta e auditoria</text>
+  <text x="1005" y="443" text-anchor="middle" font-size="12" fill="#4b5563">raw message delivery</text>
+  <text x="1005" y="465" text-anchor="middle" font-size="11" fill="#6b7280">JSON original do S3, sem envelope</text>
+
+  <!-- Policies -->
+  <rect x="390" y="480" width="330" height="145" rx="12" fill="#f9fafb" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text x="555" y="508" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">Políticas de recurso</text>
+  <text x="555" y="532" text-anchor="middle" font-size="11" fill="#4b5563">S3 → SNS: SNS:Publish</text>
+  <text x="555" y="552" text-anchor="middle" font-size="11" fill="#4b5563">SNS → SQS: sqs:SendMessage</text>
+  <text x="555" y="572" text-anchor="middle" font-size="11" fill="#4b5563">condições por SourceArn</text>
+  <text x="555" y="592" text-anchor="middle" font-size="11" fill="#4b5563">e SourceAccount</text>
+  <text x="555" y="612" text-anchor="middle" font-size="11" fill="#6b7280">acesso restrito ao laboratório</text>
+
+  <!-- arrows -->
+  <line x1="290" y1="265" x2="390" y2="265" stroke="#059669" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="340" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">notificação</text>
+  <text x="340" y="263" text-anchor="middle" font-size="11" fill="#047857">de evento</text>
+
+  <line x1="720" y1="210" x2="850" y2="195" stroke="#ea580c" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <text x="785" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">e-mail</text>
+
+  <line x1="720" y1="330" x2="850" y2="380" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <text x="785" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">SendMessage</text>
+  <text x="785" y="357" text-anchor="middle" font-size="10" fill="#1d4ed8">raw delivery</text>
+
+  <line x1="555" y1="480" x2="555" y2="396" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="590" y="440" text-anchor="middle" font-size="10" fill="#4b5563">autoriza</text>
+
+  <path d="M720 552 C790 552, 800 500, 850 470" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="790" y="530" text-anchor="middle" font-size="10" fill="#4b5563">autoriza</text>
+
+  <!-- test note -->
+  <rect x="40" y="440" width="300" height="185" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="190" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Teste ponta a ponta</text>
+  <text x="190" y="494" text-anchor="middle" font-size="11" fill="#78350f">1. upload de teste.txt</text>
+  <text x="190" y="514" text-anchor="middle" font-size="11" fill="#78350f">2. e-mail + mensagem na fila</text>
+  <text x="190" y="534" text-anchor="middle" font-size="11" fill="#78350f">3. exclusão de teste.txt</text>
+  <text x="190" y="554" text-anchor="middle" font-size="11" fill="#78350f">4. novo e-mail + nova mensagem</text>
+  <text x="190" y="582" text-anchor="middle" font-size="11" fill="#92400e">Eventos observados:</text>
+  <text x="190" y="602" text-anchor="middle" font-size="11" fill="#78350f">ObjectCreated:Put</text>
+  <text x="190" y="620" text-anchor="middle" font-size="11" fill="#78350f">ObjectRemoved:Delete</text>
+
+  <!-- legend -->
+  <text x="40" y="664" font-size="12" font-weight="700" fill="#374151">Legenda:</text>
+  <line x1="40" y1="686" x2="85" y2="686" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="95" y="690" font-size="11" fill="#4b5563">evento do S3</text>
+  <line x1="240" y1="686" x2="285" y2="686" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="295" y="690" font-size="11" fill="#4b5563">notificação por e-mail</text>
+  <line x1="470" y1="686" x2="515" y2="686" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="525" y="690" font-size="11" fill="#4b5563">mensagem na fila</text>
+  <line x1="690" y1="686" x2="735" y2="686" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="745" y="690" font-size="11" fill="#4b5563">permissão de recurso</text>
+</svg>
